@@ -20,6 +20,7 @@
         <ion-card-title style="color: white;">{{ alerta.pet_name }}</ion-card-title>
         <ion-card-subtitle style="color: white; opacity: 0.8;">{{ alerta.vaccine_name }}</ion-card-subtitle>
       </ion-card-header>
+      
       <ion-card-content style="color: white;">
         <p><strong>Dueño:</strong> {{ alerta.owner_name }}</p>
         <p><strong>Fecha de vencimiento:</strong> {{ alerta.next_due_date }}</p>
@@ -45,6 +46,17 @@
           (click)="irAAplicarVacuna(alerta.pet_id)">
           Aplicar Nueva Dosis
         </ion-button>
+
+        <!-- 👇 NUEVOS BOTONES DE EDITAR Y ELIMINAR -->
+        <div style="display: flex; justify-content: space-between; margin-top: 10px;">
+          <ion-button fill="outline" color="light" size="small" style="width: 48%;" (click)="editarVacuna(alerta)">
+            <ion-icon slot="start" name="create-outline"></ion-icon> Editar
+          </ion-button>
+          <ion-button fill="outline" color="light" size="small" style="width: 48%;" (click)="eliminarVacuna(alerta.id)">
+            <ion-icon slot="start" name="trash-outline"></ion-icon> Eliminar
+          </ion-button>
+        </div>
+
       </ion-card-content>
     </ion-card>
 

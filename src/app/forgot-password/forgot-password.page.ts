@@ -13,7 +13,6 @@ export class ForgotPasswordPage {
   errorMessage = '';
   successMessage = '';
 
-  // URL de tu API en Render
   private apiBaseUrl = 'https://vetctrl.onrender.com/api/index.php';
 
   constructor(private http: HttpClient) {}
@@ -25,7 +24,6 @@ export class ForgotPasswordPage {
     this.errorMessage = '';
     this.successMessage = '';
 
-    // Llamada a la API
     this.http.post(`${this.apiBaseUrl}?resource=forgot-password`, { email: this.email })
       .subscribe({
         next: (res: any) => {
@@ -38,7 +36,22 @@ export class ForgotPasswordPage {
         },
         error: (err) => {
           this.isLoading = false;
-          this.errorMessage = err.error?.message || 'Error de conexión con el servidor.';
+          
+          // 👇 ESTO NOS DIRÁ EXACTAMENTE QUÉ PASA
+          console.error('ERROR REAL DEL BACKEND:', err); 
+
+          // Si el backend devuelve un JSON con un mensaje
+          if (err.error?.message) {
+            this.errorMessage = err.error.message;
+          } 
+          // Si el backend devuelve código HTML (error de PHP)
+          else if (err.error?.text) {
+            this.errorMessage = 'Error interno en el servidor. Revisa la consola (F12) y los logs de Render.';
+          } 
+          // Error de red
+          else {
+            this.errorMessage = 'Error de conexión. Verifica tu internet.';
+          }
         }
       });
   }

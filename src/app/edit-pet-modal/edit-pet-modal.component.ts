@@ -1,7 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { ModalController, ToastController } from '@ionic/angular';
 import { HttpClient } from '@angular/common/http';
-import { AuthService } from '../services/auth.service'; // Ajusta tu ruta
+import { AuthService } from '../services/auth.service';
 
 @Component({
   selector: 'app-edit-pet-modal',
@@ -10,7 +10,7 @@ import { AuthService } from '../services/auth.service'; // Ajusta tu ruta
   standalone: false
 })
 export class EditPetModalComponent implements OnInit {
-  @Input() pet: any; // Recibe los datos actuales de la mascota
+  @Input() pet: any; 
   private apiBaseUrl = 'https://vetctrl.onrender.com/api/index.php';
 
   constructor(
@@ -20,7 +20,12 @@ export class EditPetModalComponent implements OnInit {
     private toastCtrl: ToastController
   ) {}
 
-  ngOnInit() {}
+  ngOnInit() {
+    // Aseguramos que la fecha tenga el formato que espera el ion-datetime (YYYY-MM-DD)
+    if (this.pet.date_of_birth) {
+      this.pet.date_of_birth = this.pet.date_of_birth.split('T')[0];
+    }
+  }
 
   dismiss() {
     this.modalCtrl.dismiss();
@@ -29,24 +34,21 @@ export class EditPetModalComponent implements OnInit {
   saveChanges() {
     if (!this.pet.name) return;
 
-    // Asumiendo que tu backend acepta un PUT en el recurso 'pets'
     this.http.put(`${this.apiBaseUrl}?resource=pets&id=${this.pet.id}`, this.pet, {
       headers: this.authService.getAuthHeaders()
     }).subscribe({
       next: async (res: any) => {
         const toast = await this.toastCtrl.create({
-          message: 'Mascota actualizada correctamente',
+          message: 'Paciente actualizado correctamente',
           duration: 2000,
           color: 'success'
         });
         toast.present();
-        
-        // Cerramos el modal y devolvemos los datos actualizados
         this.modalCtrl.dismiss(this.pet, 'confirm');
       },
       error: async (err) => {
         const toast = await this.toastCtrl.create({
-          message: 'Error al actualizar',
+          message: 'Error al actualizar el paciente',
           duration: 2000,
           color: 'danger'
         });

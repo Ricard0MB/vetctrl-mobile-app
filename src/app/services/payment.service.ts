@@ -12,9 +12,9 @@ export class PaymentService {
 
   constructor(private http: HttpClient, private authService: AuthService) {}
 
-  createPayment(citaId: number, montoUsd: number): Observable<any> {
+    createPayment(citaId: number, montoUsd: number, concepto: string = 'Servicio Veterinario'): Observable<any> {
     return this.http.post(`${this.apiBaseUrl}?resource=payments&action=create`, 
-      { cita_id: citaId, monto_usd: montoUsd },
+      { cita_id: citaId, monto_usd: montoUsd, concepto: concepto }, // 👈 Enviamos el concepto
       { headers: this.authService.getAuthHeaders() }
     );
   }

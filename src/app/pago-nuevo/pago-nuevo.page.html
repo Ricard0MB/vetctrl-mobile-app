@@ -1,0 +1,93 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/tab1"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Realizar Pago</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  
+  <div style="text-align: center; margin-bottom: 20px;">
+    <ion-icon name="card-outline" style="font-size: 3rem; color: var(--ion-color-success);"></ion-icon>
+    <h2 style="font-weight: bold; color: var(--ion-color-dark);">Caja / Pagos</h2>
+    <p style="color: #666;">Selecciona qué servicio vas a cancelar hoy.</p>
+  </div>
+
+  <!-- PASO 1: Elegir tipo de servicio -->
+  <ion-list>
+    <ion-radio-group [(ngModel)]="servicioSeleccionado" (ionChange)="cargarPendientes($event)">
+      
+      <ion-item>
+        <ion-label>
+          <h2>Consulta Veterinaria</h2>
+          <p>Revisión y diagnóstico</p>
+        </ion-label>
+        <ion-badge color="primary" slot="end">$10.00</ion-badge>
+        <ion-radio slot="start" value="consulta"></ion-radio>
+      </ion-item>
+
+      <ion-item>
+        <ion-label>
+          <h2>Aplicación de Vacuna</h2>
+          <p>Dosis y registro</p>
+        </ion-label>
+        <ion-badge color="secondary" slot="end">$100.00</ion-badge>
+        <ion-radio slot="start" value="vacuna"></ion-radio>
+      </ion-item>
+
+      <ion-item>
+        <ion-label>
+          <h2>Tratamiento Médico</h2>
+          <p>Procedimiento o cirugía</p>
+        </ion-label>
+        <ion-badge color="tertiary" slot="end">$20.00</ion-badge>
+        <ion-radio slot="start" value="tratamiento"></ion-radio>
+      </ion-item>
+      
+    </ion-radio-group>
+  </ion-list>
+
+  <!-- PASO 2: Mostrar la lista de pacientes pendientes -->
+  <div *ngIf="servicioSeleccionado" class="ion-margin-top fade-in">
+    <h3 style="font-weight: bold; margin-bottom: 10px;">¿A quién le vas a pagar?</h3>
+    
+    <div *ngIf="isLoadingPendientes" style="text-align: center;">
+      <ion-spinner name="dots" color="primary"></ion-spinner>
+    </div>
+
+    <!-- Lista de pendientes -->
+    <ion-list *ngIf="!isLoadingPendientes && pendientes.length > 0">
+      <ion-radio-group [(ngModel)]="itemSeleccionado">
+        <ion-item *ngFor="let item of pendientes" lines="full">
+          <ion-label>
+            <h2 style="font-weight: bold; color: var(--ion-color-dark);">{{ item.pet_name }}</h2>
+            <p>{{ item.descripcion }}</p>
+            <p style="color: var(--ion-color-medium); font-size: 0.8rem;">{{ item.fecha }}</p>
+          </ion-label>
+          <ion-radio slot="end" [value]="item"></ion-radio>
+        </ion-item>
+      </ion-radio-group>
+    </ion-list>
+
+    <!-- Si no hay pendientes -->
+    <div *ngIf="!isLoadingPendientes && pendientes.length === 0" style="text-align: center; color: var(--ion-color-medium); margin-top: 20px;">
+      <ion-icon name="checkmark-done-circle-outline" size="large" color="success"></ion-icon>
+      <p>No hay {{ servicioSeleccionado }}s pendientes por pagar.</p>
+    </div>
+  </div>
+
+  <!-- BOTÓN DE PAGAR (Solo se activa si seleccionó un paciente) -->
+  <ion-button 
+    expand="block" 
+    color="success" 
+    class="ion-margin-top" 
+    style="margin-top: 30px;"
+    [disabled]="!itemSeleccionado"
+    (click)="pagarServicio()">
+    <ion-icon slot="start" name="wallet-outline"></ion-icon>
+    Pagar {{ getMonto() }} USD
+  </ion-button>
+
+</ion-content>

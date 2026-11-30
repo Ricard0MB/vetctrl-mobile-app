@@ -6,7 +6,7 @@ interface ChatMessage {
   text: string;
   isUser: boolean;
   time: Date;
-  options?: { id: any; texto: string }[]; // 'any' para aceptar ID numérico o de menú
+  options?: { id: any; texto: string }[];
   pending?: any;
 }
 
@@ -21,20 +21,21 @@ export class Tab3Page implements OnInit {
 
   private apiBaseUrl = 'https://vetctrl.onrender.com/api/index.php';
 
-  // 👇 MENÚ INICIAL AGREGADO AQUÍ
+  // 👇 1. DECLARACIÓN INICIAL DE LOS MENSAJES (Esto era lo que faltaba)
   messages: ChatMessage[] = [
     {
-      text: '¡Hola! Soy VetBot 🤖. ¿En qué te puedo ayudar hoy?',
+      text: 'Hola, soy VetBot. ¿En qué te puedo ayudar hoy?',
       isUser: false,
       time: new Date(),
       options: [
-        { id: 'menu_consulta', texto: '🩺 Consulta médica' },
-        { id: 'menu_registrar', texto: '📝 Registrar paciente' },
-        { id: 'menu_editar', texto: '✏️ Editar paciente' },
-        { id: 'menu_cita', texto: '📅 Agendar cita' }
+        { id: 'menu_consulta', texto: 'Consulta médica' },
+        { id: 'menu_registrar', texto: 'Registrar paciente' },
+        { id: 'menu_editar', texto: 'Editar paciente' },
+        { id: 'menu_cita', texto: 'Agendar cita' }
       ]
     }
   ];
+  
   newMessage: string = '';
   isBotTyping: boolean = false;
 
@@ -44,6 +45,23 @@ export class Tab3Page implements OnInit {
   ) {}
 
   ngOnInit() {}
+
+  // 👇 2. FUNCIÓN PARA LIMPIAR EL CHAT
+  clearChat() {
+    this.messages = [
+      {
+        text: 'Hola, soy VetBot. ¿En qué te puedo ayudar hoy?',
+        isUser: false,
+        time: new Date(),
+        options: [
+          { id: 'menu_consulta', texto: 'Consulta médica' },
+          { id: 'menu_registrar', texto: 'Registrar paciente' },
+          { id: 'menu_editar', texto: 'Editar paciente' },
+          { id: 'menu_cita', texto: 'Agendar cita' }
+        ]
+      }
+    ];
+  }
 
   sendMessage(directText?: string, optionId?: any, pending?: any) {
     const userText = (directText ?? this.newMessage).trim();
@@ -75,14 +93,16 @@ export class Tab3Page implements OnInit {
         if (res.success && res.data && res.data.reply) {
           this.handleBotReply(res.data.reply);
         } else {
-          this.messages.push({ text: 'No recibí respuesta del servidor. 😔', isUser: false, time: new Date() });
+          // Emoji eliminado
+          this.messages.push({ text: 'No recibí respuesta del servidor.', isUser: false, time: new Date() });
         }
         this.scrollToBottom();
       },
       error: (err: any) => {
         this.isBotTyping = false;
         console.error('Error del bot:', err);
-        this.messages.push({ text: 'Error de conexión con el servidor. 😔', isUser: false, time: new Date() });
+        // Emoji eliminado
+        this.messages.push({ text: 'Error de conexión con el servidor.', isUser: false, time: new Date() });
         this.scrollToBottom();
       }
     });
@@ -131,8 +151,9 @@ export class Tab3Page implements OnInit {
   scrollToBottom() {
     setTimeout(() => {
       if (this.chatContainer) {
-        this.chatContainer.nativeElement.scrollTop = this.chatContainer.nativeElement.scrollHeight;
+        const element = this.chatContainer.nativeElement;
+        element.scrollTop = element.scrollHeight;
       }
-    }, 100);
+    }, 300); // 👈 Aumentado de 100 a 300ms para textos largos
   }
 }

@@ -75,24 +75,24 @@
       </ion-row>
     </ion-grid>
 
-    <!-- Accesos Rápidos -->
+        <!-- Accesos Rápidos -->
     <h3 style="font-weight: 700; margin: 24px 0 12px 4px; color: var(--ion-color-dark);">Accesos Rápidos</h3>
     <ion-list lines="none" style="background: transparent;">
       <ion-item button routerLink="/pet-nueva" class="quick-action" detail="true">
         <ion-icon name="add-circle" slot="start" color="primary"></ion-icon>
-        <ion-label style="font-weight: 500; color: var(--ion-color-danger);">Registrar Nueva Mascota</ion-label>
+        <ion-label style="font-weight: 500; color: var(--ion-color-success);">Registrar Nueva Mascota</ion-label>
       </ion-item>
       <ion-item button routerLink="/tabs/tab3" class="quick-action" detail="true">
         <ion-icon name="calendar" slot="start" color="secondary"></ion-icon>
-        <ion-label style="font-weight: 500; color: var(--ion-color-danger);">Agendar Cita Médica</ion-label>
+        <ion-label style="font-weight: 500; color: var(--ion-color-success);">Agendar Cita Médica</ion-label>
       </ion-item>
       <ion-item button routerLink="/mis-citas" class="quick-action" detail="true">
         <ion-icon name="list" slot="start" color="tertiary"></ion-icon>
-        <ion-label style="font-weight: 500; color: var(--ion-color-danger);">Ver Todas Mis Citas</ion-label>
+        <ion-label style="font-weight: 500; color: var(--ion-color-success);">Ver Todas Mis Citas</ion-label>
       </ion-item>
       
-      <!-- 👇 NUEVO ACCESO RÁPIDO DE PAGO -->
-      <ion-item button routerLink="/mis-citas" class="quick-action" detail="true">
+      <!-- Pagos -->
+      <ion-item button routerLink="/pago-nuevo" class="quick-action" detail="true">
         <ion-icon name="wallet" slot="start" color="success"></ion-icon>
         <ion-label style="font-weight: 500; color: var(--ion-color-success);">Realizar un Pago</ion-label>
       </ion-item>
@@ -100,7 +100,7 @@
       <!-- Botón de Admin -->
       <ion-item button routerLink="/admin-panel" class="quick-action" detail="true" *ngIf="roleName === 'admin'">
         <ion-icon name="shield-checkmark" slot="start" color="danger"></ion-icon>
-        <ion-label style="font-weight: 500; color: var(--ion-color-danger);">Panel de Administración</ion-label>
+        <ion-label style="font-weight: 500; color: var(--ion-color-success);">Panel de Administración</ion-label>
       </ion-item>
     </ion-list>
 

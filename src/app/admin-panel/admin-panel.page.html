@@ -9,18 +9,22 @@
 
 <ion-content [fullscreen]="true">
   
-  <!-- 🔥 Selector de segmento fuera del header para que se visualice bien -->
+  <!-- Selector de segmento -->
   <div style="background: rgb(0, 0, 0); padding: 10px 0; box-shadow: 0 2px 4px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 10;">
     <ion-segment [value]="segment" (ionChange)="segmentChanged($event)" color="dark" mode="md">
       <ion-segment-button value="metricas">
         <ion-icon name="stats-chart-outline"></ion-icon>
         <ion-label>Métricas</ion-label>
       </ion-segment-button>
-    <ion-segment-button value="precios">
+      <ion-segment-button value="precios">
         <ion-icon name="pricetag-outline"></ion-icon>
         <ion-label>Precios</ion-label>
-</ion-segment-button>
-
+      </ion-segment-button>
+      <!-- 👇 NUEVA PESTAÑA -->
+      <ion-segment-button value="veterinarios">
+        <ion-icon name="medkit-outline"></ion-icon>
+        <ion-label>Veterinarios</ion-label>
+      </ion-segment-button>
       <ion-segment-button value="bitacora">
         <ion-icon name="list-outline"></ion-icon>
         <ion-label>Bitácora</ion-label>
@@ -28,7 +32,6 @@
     </ion-segment>
   </div>
 
-  
   <div class="ion-padding">
     <div *ngIf="isLoading" style="text-align: center; margin-top: 50px;">
       <ion-spinner name="crescent" color="dark"></ion-spinner>
@@ -36,6 +39,7 @@
 
     <!-- SECCIÓN: MÉTRICAS -->
     <div *ngIf="!isLoading && segment === 'metricas'">
+      <!-- ... (Tu código de métricas existente) ... -->
       <ion-grid class="ion-no-padding">
         <ion-row>
           <ion-col size="6" class="ion-padding-bottom">
@@ -83,32 +87,20 @@
 
     <!-- SECCIÓN: PRECIOS -->
     <div *ngIf="!isLoading && segment === 'precios'">
+      <!-- ... (Tu código de precios existente) ... -->
       <ion-card class="ion-no-margin">
         <ion-card-header>
           <ion-card-title>Tarifas de Servicios (USD)</ion-card-title>
           <ion-card-subtitle>Estos montos se aplicarán en la pasarela de pago</ion-card-subtitle>
         </ion-card-header>
-
         <ion-card-content>
           <ion-list lines="full">
             <ion-item *ngFor="let item of precios">
               <ion-label position="stacked">{{ item.label }}</ion-label>
-              <ion-input 
-                type="number" 
-                step="0.01" 
-                min="0.50"
-                [(ngModel)]="item.price_usd" 
-                placeholder="0.00">
-              </ion-input>
+              <ion-input type="number" step="0.01" min="0.50" [(ngModel)]="item.price_usd" placeholder="0.00"></ion-input>
             </ion-item>
           </ion-list>
-
-          <ion-button 
-            expand="block" 
-            color="dark" 
-            class="ion-margin-top" 
-            [disabled]="guardandoPrecios"
-            (click)="guardarPrecios()">
+          <ion-button expand="block" color="dark" class="ion-margin-top" [disabled]="guardandoPrecios" (click)="guardarPrecios()">
             <ion-icon slot="start" name="save-outline"></ion-icon>
             {{ guardandoPrecios ? 'Guardando...' : 'Guardar Tarifas' }}
           </ion-button>
@@ -116,8 +108,54 @@
       </ion-card>
     </div>
 
+    <!-- 👇 NUEVA SECCIÓN: VETERINARIOS -->
+    <div *ngIf="!isLoading && segment === 'veterinarios'">
+      
+      <ion-button expand="block" color="success" class="ion-margin-bottom" (click)="abrirModalVet()">
+        <ion-icon slot="start" name="add-circle-outline"></ion-icon>
+        Registrar Nuevo Veterinario
+      </ion-button>
+
+      <ion-list lines="full">
+        <ion-item *ngFor="let vet of veterinarios">
+          <ion-icon name="medkit-outline" slot="start" color="primary"></ion-icon>
+          <ion-label>
+            <h2>{{ vet.username }}</h2>
+            <p>Especialidad: {{ vet.specialty || 'General' }} | Tlf: {{ vet.phone || 'N/D' }}</p>
+            <p>Licencia: {{ vet.license_number || 'N/D' }}</p>
+          </ion-label>
+          
+          <div slot="end" style="display: flex; gap: 5px;">
+            <ion-button fill="clear" color="secondary" (click)="verEstadisticas(vet.id)">
+              <ion-icon slot="icon-only" name="stats-chart-outline"></ion-icon>
+            </ion-button>
+            <ion-button fill="clear" color="warning" (click)="abrirModalVet(vet)">
+              <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+            </ion-button>
+            <ion-button fill="clear" color="danger" (click)="eliminarVet(vet.id)">
+              <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+            </ion-button>
+          </div>
+        </ion-item>
+      </ion-list>
+
+      <!-- Tarjeta de Estadísticas (Se muestra al hacer clic en el botón de gráfico) -->
+      <ion-card *ngIf="statsVetSeleccionado" color="light" class="ion-margin-top fade-in">
+        <ion-card-header>
+          <ion-card-title>Estadísticas del Mes ({{ statsVetSeleccionado.vet_name }})</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <p><strong>Pacientes Atendidos:</strong> {{ statsVetSeleccionado.pacientes_atendidos }}</p>
+          <p><strong>Total Consultas:</strong> {{ statsVetSeleccionado.total_consultas }}</p>
+          <p><strong>Vacunas Aplicadas:</strong> {{ statsVetSeleccionado.vacunas_aplicadas }}</p>
+          <p><strong>Tratamientos:</strong> {{ statsVetSeleccionado.tratamientos }}</p>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
     <!-- SECCIÓN: BITÁCORA -->
     <div *ngIf="!isLoading && segment === 'bitacora'">
+      <!-- ... (Tu código de bitácora existente) ... -->
       <ion-list lines="full" style="background: transparent;">
         <ion-item *ngFor="let log of bitacora" class="log-item">
           <ion-icon name="document-text-outline" slot="start" color="dark"></ion-icon>
@@ -135,5 +173,52 @@
       </div>
     </div>
   </div>
+
+  <!-- 👇 MODAL PARA REGISTRAR/EDITAR VETERINARIO -->
+  <ion-modal [isOpen]="isVetModalOpen" (didDismiss)="cerrarModalVet()">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar color="primary">
+          <ion-title>{{ editandoVet ? 'Editar' : 'Nuevo' }} Veterinario</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="cerrarModalVet()">Cancelar</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="ion-padding">
+        <ion-list>
+          <ion-item>
+            <ion-label position="stacked">Nombre de Usuario *</ion-label>
+            <ion-input [(ngModel)]="nuevoVet.username" placeholder="Ej. Dr. Ricardo"></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-label position="stacked">Correo Electrónico *</ion-label>
+            <ion-input type="email" [(ngModel)]="nuevoVet.email" placeholder="correo@ejemplo.com"></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-label position="stacked">Contraseña {{ editandoVet ? '(Opcional)' : '*' }}</ion-label>
+            <ion-input type="password" [(ngModel)]="nuevoVet.password" placeholder="••••••••"></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-label position="stacked">Especialidad</ion-label>
+            <ion-input [(ngModel)]="nuevoVet.specialty" placeholder="Ej. Cirujano, Felinos"></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-label position="stacked">Número de Licencia</ion-label>
+            <ion-input [(ngModel)]="nuevoVet.license_number" placeholder="Ej. VET-12345"></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-label position="stacked">Teléfono</ion-label>
+            <ion-input type="tel" [(ngModel)]="nuevoVet.phone" placeholder="Ej. 0414-1234567"></ion-input>
+          </ion-item>
+        </ion-list>
+
+        <ion-button expand="block" color="success" class="ion-margin-top" (click)="guardarVet()">
+          <ion-icon slot="start" name="save-outline"></ion-icon>
+          {{ editandoVet ? 'Actualizar' : 'Registrar' }}
+        </ion-button>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
 
 </ion-content>

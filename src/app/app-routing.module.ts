@@ -16,11 +16,14 @@ const routes: Routes = [
   { path: 'alertas-vacunas', loadChildren: () => import('./alertas-vacunas/alertas-vacunas.module').then(m => m.AlertasVacunasPageModule) },
   { path: 'perfil', loadChildren: () => import('./perfil/perfil.module').then(m => m.PerfilPageModule) },
   { path: 'admin-panel', loadChildren: () => import('./admin-panel/admin-panel.module').then(m => m.AdminPanelPageModule) },
-  {
-    path: 'mapa-tiendas',
-    loadChildren: () => import('./mapa-tiendas/mapa-tiendas.module').then(m => m.MapaTiendasPageModule)
-  },
-  { path: '**', redirectTo: 'login' }
+  {path: 'mapa-tiendas', loadChildren: () => import('./mapa-tiendas/mapa-tiendas.module').then(m => m.MapaTiendasPageModule)},
+  {path: 'pago-nuevo', loadChildren: () => import('./pago-nuevo/pago-nuevo.module').then( m => m.PagoNuevoPageModule)},
+   {path: 'cita-nueva', loadChildren: () => import('./cita-nueva/cita-nueva.module').then( m => m.CitaNuevaPageModule)},
+  { path: '**', redirectTo: 'login' },
+ 
+
+  
+
 ];
 
 @NgModule({

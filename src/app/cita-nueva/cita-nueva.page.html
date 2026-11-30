@@ -1,0 +1,55 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/tab1"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Agendar Cita</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  
+  <div *ngIf="isLoading" style="text-align: center; margin-top: 50px;">
+    <ion-spinner name="crescent" color="primary"></ion-spinner>
+    <p>Cargando doctores...</p>
+  </div>
+
+  <div *ngIf="!isLoading">
+    <ion-list>
+      <ion-item>
+        <ion-label position="stacked">Mascota *</ion-label>
+        <ion-select [(ngModel)]="petId" placeholder="Selecciona un paciente">
+          <ion-select-option *ngFor="let pet of mascotas" [value]="pet.id">
+            {{ pet.name }}
+          </ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <!-- 👇 SELECTOR DE VETERINARIO -->
+      <ion-item>
+        <ion-label position="stacked">Veterinario *</ion-label>
+        <ion-select [(ngModel)]="vetId" placeholder="Elija un doctor">
+          <ion-select-option *ngFor="let vet of veterinarios" [value]="vet.id">
+            Dr(a). {{ vet.username }} - {{ vet.specialty }}
+          </ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Fecha y Hora *</ion-label>
+        <ion-input type="datetime-local" [(ngModel)]="fecha"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Motivo *</ion-label>
+        <ion-input [(ngModel)]="motivo" placeholder="Ej. Control, Vacunación"></ion-input>
+      </ion-item>
+    </ion-list>
+
+    <ion-button expand="block" color="primary" class="ion-margin-top" (click)="agendarCita()" [disabled]="isSaving">
+      <ion-icon slot="start" name="calendar-outline"></ion-icon>
+      {{ isSaving ? 'Agendando...' : 'Confirmar Cita' }}
+    </ion-button>
+  </div>
+
+</ion-content>

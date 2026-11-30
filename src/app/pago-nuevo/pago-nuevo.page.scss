@@ -1,0 +1,38 @@
+ion-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+ion-item {
+  --background: var(--ion-card-background, #ffffff);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  margin-bottom: 10px;
+  border: 1px solid var(--ion-color-step-150, #e0e0e0);
+}
+
+ion-item h2 {
+  font-weight: bold;
+  color: var(--ion-color-dark);
+}
+
+ion-item p {
+  color: var(--ion-color-medium);
+  font-size: 0.85rem;
+}
+
+ion-badge {
+  font-size: 0.9rem;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+
+ion-button[expand="block"] {
+  margin-top: 30px;
+  height: 55px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  --border-radius: 12px;
+}
